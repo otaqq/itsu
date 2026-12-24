@@ -1,0 +1,380 @@
+{
+ "cases": [
+  {
+   "name": "a cron hour has not come",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T03:59:00+09:00",
+   "due": false,
+   "next": "2026-12-14T04:00:00+09:00"
+  },
+  {
+   "name": "a cron hour begins",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T04:00:00+09:00",
+   "due": true,
+   "next": "2026-12-14T04:00:00+09:00"
+  },
+  {
+   "name": "the whole hour counts, not the minute",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T04:59:00+09:00",
+   "due": true,
+   "next": "2026-12-14T04:59:00+09:00"
+  },
+  {
+   "name": "once in an hour",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T04:01:00+09:00",
+   "due": false,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "again the next day",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-15T04:00:00+09:00",
+   "due": true,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "a run by hand just before does not take the hour's run",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T03:50:00+09:00",
+   "now": "2026-12-14T04:00:00+09:00",
+   "due": true,
+   "next": "2026-12-14T04:00:00+09:00"
+  },
+  {
+   "name": "a run that began late in one hour does not take the next hour's",
+   "when": {
+    "cron": "0 5-7 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T05:15:00+09:00",
+   "now": "2026-12-14T06:15:00+09:00",
+   "due": true,
+   "next": "2026-12-14T06:15:00+09:00"
+  },
+  {
+   "name": "weekdays only: Saturday",
+   "when": {
+    "cron": "0 4 * * 1-5",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-19T04:00:00+09:00",
+   "due": false,
+   "next": "2026-12-21T04:00:00+09:00"
+  },
+  {
+   "name": "Sunday is 0",
+   "when": {
+    "cron": "0 4 * * 0",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-20T04:30:00+09:00",
+   "due": true,
+   "next": "2026-12-20T04:30:00+09:00"
+  },
+  {
+   "name": "Sunday is 7 too",
+   "when": {
+    "cron": "0 4 * * 7",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-20T04:30:00+09:00",
+   "due": true,
+   "next": "2026-12-20T04:30:00+09:00"
+  },
+  {
+   "name": "day and weekday both given: either matches",
+   "when": {
+    "cron": "0 4 15 * 1",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T05:00:00+09:00",
+   "due": false,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "lists and steps",
+   "when": {
+    "cron": "0 1,*/6 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T02:00:00+09:00",
+   "due": false,
+   "next": "2026-12-14T06:00:00+09:00"
+  },
+  {
+   "name": "a date that never comes",
+   "when": {
+    "cron": "0 4 30 2 *",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T04:00:00+09:00",
+   "due": false,
+   "next": null
+  },
+  {
+   "name": "the zone's clock, not UTC's",
+   "when": {
+    "cron": "0 4 * * *",
+    "timezone": "UTC"
+   },
+   "last": null,
+   "now": "2026-12-14T04:00:00+09:00",
+   "due": false,
+   "next": "2026-12-14T13:00:00+09:00"
+  },
+  {
+   "name": "every, never run",
+   "when": {
+    "every": "6h",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T10:30:00+09:00",
+   "due": true,
+   "next": "2026-12-14T10:30:00+09:00"
+  },
+  {
+   "name": "every, not yet",
+   "when": {
+    "every": "6h",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T10:00:00+09:00",
+   "now": "2026-12-14T10:30:00+09:00",
+   "due": false,
+   "next": "2026-12-14T15:50:00+09:00"
+  },
+  {
+   "name": "every has 10 minutes of slack",
+   "when": {
+    "every": "1h",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T04:50:00+09:00",
+   "due": true,
+   "next": "2026-12-14T04:50:00+09:00"
+  },
+  {
+   "name": "before the slack",
+   "when": {
+    "every": "1h",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T04:49:00+09:00",
+   "due": false,
+   "next": "2026-12-14T04:50:00+09:00"
+  },
+  {
+   "name": "a short interval has a sixth of it as slack: too early",
+   "when": {
+    "every": "6m",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T04:04:00+09:00",
+   "due": false,
+   "next": "2026-12-14T04:05:00+09:00"
+  },
+  {
+   "name": "a short interval has a sixth of it as slack: due",
+   "when": {
+    "every": "6m",
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T04:05:00+09:00",
+   "due": true,
+   "next": "2026-12-14T04:05:00+09:00"
+  },
+  {
+   "name": "every at an hour: the interval has not passed",
+   "when": {
+    "every": "1d",
+    "at": 4,
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-14T04:30:00+09:00",
+   "due": false,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "every at an hour: the hour has not come",
+   "when": {
+    "every": "1d",
+    "at": 4,
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-15T03:55:00+09:00",
+   "due": false,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "every at an hour: due",
+   "when": {
+    "every": "1d",
+    "at": 4,
+    "timezone": "Asia/Tokyo"
+   },
+   "last": "2026-12-14T04:00:00+09:00",
+   "now": "2026-12-15T04:00:00+09:00",
+   "due": true,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "every at an hour, never run, waits for the hour",
+   "when": {
+    "every": "1d",
+    "at": 4,
+    "timezone": "Asia/Tokyo"
+   },
+   "last": null,
+   "now": "2026-12-14T10:30:00+09:00",
+   "due": false,
+   "next": "2026-12-15T04:00:00+09:00"
+  },
+  {
+   "name": "an hour the clock skips runs right after it",
+   "when": {
+    "cron": "0 2 * * *",
+    "timezone": "Europe/Berlin"
+   },
+   "last": "2026-03-28T02:00:00+01:00",
+   "now": "2026-03-29T01:30:00+01:00",
+   "due": false,
+   "next": "2026-03-29T03:00:00+02:00"
+  },
+  {
+   "name": "and the next day at its own hour",
+   "when": {
+    "cron": "0 2 * * *",
+    "timezone": "Europe/Berlin"
+   },
+   "last": "2026-03-29T03:00:00+02:00",
+   "now": "2026-03-29T04:00:00+02:00",
+   "due": false,
+   "next": "2026-03-30T02:00:00+02:00"
+  },
+  {
+   "name": "an hour the clock shows twice: the first",
+   "when": {
+    "cron": "0 2 * * *",
+    "timezone": "Europe/Berlin"
+   },
+   "last": "2026-10-24T02:00:00+02:00",
+   "now": "2026-10-25T02:00:00+02:00",
+   "due": true,
+   "next": "2026-10-25T02:00:00+02:00"
+  },
+  {
+   "name": "an hour the clock shows twice: not again",
+   "when": {
+    "cron": "0 2 * * *",
+    "timezone": "Europe/Berlin"
+   },
+   "last": "2026-10-25T02:00:00+02:00",
+   "now": "2026-10-25T02:10:00+01:00",
+   "due": false,
+   "next": "2026-10-26T02:00:00+01:00"
+  },
+  {
+   "name": "a clock that changes by half an hour",
+   "when": {
+    "cron": "0 2 * * *",
+    "timezone": "Australia/Lord_Howe"
+   },
+   "last": "2026-10-03T02:00:00+10:30",
+   "now": "2026-10-04T01:59:00+10:30",
+   "due": false,
+   "next": "2026-10-04T02:30:00+11:00"
+  }
+ ],
+ "refused": [
+  {},
+  {
+   "cron": "0 4 * * *",
+   "every": "1d"
+  },
+  {
+   "cron": "0 4 * * *",
+   "at": 4
+  },
+  {
+   "cron": "0 4 * *"
+  },
+  {
+   "cron": "0 25 * * *"
+  },
+  {
+   "cron": "0 4-2 * * *"
+  },
+  {
+   "cron": "60 4 * * *"
+  },
+  {
+   "cron": "0 */0 * * *"
+  },
+  {
+   "cron": "0 +4 * * *"
+  },
+  {
+   "every": "1w"
+  },
+  {
+   "every": "0h"
+  },
+  {
+   "every": "h"
+  },
+  {
+   "every": ""
+  },
+  {
+   "every": "1d",
+   "at": 24
+  },
+  {
+   "every": "1d",
+   "timezone": "Mars/Base"
+  },
+  {
+   "every": "1d",
+   "hour": 4
+  }
+ ]
+}
