@@ -4,7 +4,7 @@
 
 - [x] Spec and shared examples
 - [x] Rust
-- [ ] In use in two applications
+- [x] In use in two applications
 
 ## Later
 
