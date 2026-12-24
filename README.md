@@ -49,4 +49,4 @@ let wait_until = pace.open_at(now);    // now itself while open
 
 ## License
 
-Apache-2.0
+MIT
