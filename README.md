@@ -1,6 +1,6 @@
 # itsu
 
-**When to run.** `itsu` (いつ, "it-soo", Japanese for *when*) tells a program whether a scheduled job is due, when it is due next, and whether a rate-limited caller may go now. It does not run anything.
+**When to run.** `itsu` (いつ, [itsɯ], Japanese for *when*) tells a program whether a scheduled job is due, when it is due next, and whether a rate-limited caller may go now. It does not run anything.
 
 - **The time math only.** No clock, no threads, no storage: pass the time in, keep when the job last ran wherever you keep things, and start the work yourself. That makes it easy to put into a program that already has a loop, a database and its own idea of a job.
 - **Forgiving schedules.** Cron expressions are read hour by hour: once in each matching hour, however often and however late in the hour you look. Intervals have a little slack, so a daily job does not drift later every day.
