@@ -1,6 +1,6 @@
 //! The examples every implementation passes (`conformance/` at the top of the repository).
 
-use itsu::{Pace, When, limited};
+use itsu::{Pace, Used, When, limited};
 use serde_json::Value;
 
 fn read(name: &str) -> Value {
@@ -52,6 +52,30 @@ fn pace() {
     for c in list(&v, "limited") {
         let patterns: Vec<String> = serde_json::from_value(c["patterns"].clone()).unwrap();
         assert_eq!(limited(c["message"].as_str().unwrap(), &patterns), c["limited"], "{c}");
+    }
+    for c in list(&v, "used") {
+        let name = c["name"].as_str().unwrap();
+        let p: Pace = serde_json::from_value(c["pace"].clone()).unwrap();
+        p.check().unwrap();
+        let mut used = Used::default();
+        for e in list(c, "events") {
+            if let Some(t) = time(&e["call"]) {
+                used.call(&p, t);
+            } else if let Some(t) = time(&e["limit"]) {
+                used.limit(&p, t, e["wait"].as_f64());
+            } else {
+                used.work(time(&e["work"]).unwrap());
+            }
+            // the caller keeps it between two calls
+            used = serde_json::from_str(&serde_json::to_string(&used).unwrap()).unwrap();
+        }
+        let now = time(&c["now"]).unwrap();
+        assert_eq!(
+            used.calls_on(&p, now),
+            c["calls"].as_u64().unwrap() as u32,
+            "{name}: calls"
+        );
+        assert_eq!(p.next_at(&used, now), time(&c["next_at"]), "{name}: next_at");
     }
 }
 

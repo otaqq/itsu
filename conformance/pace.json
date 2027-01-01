@@ -153,6 +153,22 @@
   },
   {
    "timezone": "Mars/Base"
+  },
+  {
+   "calls_per_day": 0
+  },
+  {
+   "calls_per_day": -1
+  },
+  {
+   "calls_per_day": 1.5
+  },
+  {
+   "limit_rest_max_minutes": 30
+  },
+  {
+   "limit_rest_minutes": 90,
+   "limit_rest_max_minutes": 60
   }
  ],
  "limited": [
@@ -184,6 +200,382 @@
     ""
    ],
    "limited": false
+  }
+ ],
+ "used": [
+  {
+   "name": "nothing done yet",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [],
+   "now": "2026-12-22T10:00:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T10:00:00+09:00"
+  },
+  {
+   "name": "one call is left",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T09:00:00+09:00"
+    }
+   ],
+   "now": "2026-12-22T10:00:00+09:00",
+   "calls": 1,
+   "next_at": "2026-12-22T10:00:00+09:00"
+  },
+  {
+   "name": "the day has had its calls",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "call": "2026-12-22T09:00:10+09:00"
+    }
+   ],
+   "now": "2026-12-22T10:00:00+09:00",
+   "calls": 2,
+   "next_at": "2026-12-23T00:00:00+09:00"
+  },
+  {
+   "name": "a new day",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T23:59:00+09:00"
+    },
+    {
+     "call": "2026-12-22T23:59:10+09:00"
+    }
+   ],
+   "now": "2026-12-23T00:00:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-23T00:00:00+09:00"
+  },
+  {
+   "name": "the first call of a day starts the count again",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T23:59:00+09:00"
+    },
+    {
+     "call": "2026-12-22T23:59:10+09:00"
+    },
+    {
+     "call": "2026-12-23T00:00:10+09:00"
+    }
+   ],
+   "now": "2026-12-23T00:01:00+09:00",
+   "calls": 1,
+   "next_at": "2026-12-23T00:01:00+09:00"
+  },
+  {
+   "name": "calls in spite of the pace count",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "call": "2026-12-22T09:00:10+09:00"
+    },
+    {
+     "call": "2026-12-22T09:00:20+09:00"
+    }
+   ],
+   "now": "2026-12-22T10:00:00+09:00",
+   "calls": 3,
+   "next_at": "2026-12-23T00:00:00+09:00"
+  },
+  {
+   "name": "the next day, once the window opens",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo",
+    "window": "* 1-6 * * *"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T01:00:00+09:00"
+    },
+    {
+     "call": "2026-12-22T01:00:10+09:00"
+    }
+   ],
+   "now": "2026-12-22T01:30:00+09:00",
+   "calls": 2,
+   "next_at": "2026-12-23T01:00:00+09:00"
+  },
+  {
+   "name": "a window over midnight goes on with a new count",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo",
+    "window": "* 22-23,0-5 * * *"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T22:00:00+09:00"
+    },
+    {
+     "call": "2026-12-22T22:00:10+09:00"
+    }
+   ],
+   "now": "2026-12-22T22:30:00+09:00",
+   "calls": 2,
+   "next_at": "2026-12-23T00:00:00+09:00"
+  },
+  {
+   "name": "calls left, outside the window",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo",
+    "window": "* 1-6 * * *"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T06:59:00+09:00"
+    }
+   ],
+   "now": "2026-12-22T07:00:00+09:00",
+   "calls": 1,
+   "next_at": "2026-12-23T01:00:00+09:00"
+  },
+  {
+   "name": "the day is that of the time zone",
+   "pace": {
+    "calls_per_day": 1,
+    "timezone": "Europe/Berlin"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T22:30:00Z"
+    }
+   ],
+   "now": "2026-12-22T23:30:00Z",
+   "calls": 0,
+   "next_at": "2026-12-22T23:30:00Z"
+  },
+  {
+   "name": "a day of 25 hours",
+   "pace": {
+    "calls_per_day": 1,
+    "timezone": "Europe/Berlin"
+   },
+   "events": [
+    {
+     "call": "2026-10-25T00:30:00+02:00"
+    }
+   ],
+   "now": "2026-10-25T01:00:00+02:00",
+   "calls": 1,
+   "next_at": "2026-10-26T00:00:00+01:00"
+  },
+  {
+   "name": "a rest after the limit",
+   "pace": {
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00"
+    }
+   ],
+   "now": "2026-12-22T09:10:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T10:00:00+09:00"
+  },
+  {
+   "name": "the service says how long",
+   "pace": {
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00",
+     "wait": 120
+    }
+   ],
+   "now": "2026-12-22T09:01:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T09:02:00+09:00"
+  },
+  {
+   "name": "twice as long the second time in a row",
+   "pace": {
+    "limit_rest_minutes": 30,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "limit": "2026-12-22T09:30:00+09:00"
+    }
+   ],
+   "now": "2026-12-22T09:31:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T10:30:00+09:00"
+  },
+  {
+   "name": "up to the longest rest",
+   "pace": {
+    "limit_rest_minutes": 30,
+    "limit_rest_max_minutes": 45,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "limit": "2026-12-22T09:30:00+09:00"
+    },
+    {
+     "limit": "2026-12-22T10:15:00+09:00"
+    }
+   ],
+   "now": "2026-12-22T10:20:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T11:00:00+09:00"
+  },
+  {
+   "name": "a day is the longest unless given",
+   "pace": {
+    "limit_rest_minutes": 1000,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-20T00:00:00+09:00"
+    },
+    {
+     "limit": "2026-12-21T00:00:00+09:00"
+    }
+   ],
+   "now": "2026-12-21T01:00:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T00:00:00+09:00"
+  },
+  {
+   "name": "an answer in between makes it the first again",
+   "pace": {
+    "limit_rest_minutes": 30,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "work": "2026-12-22T09:30:00+09:00"
+    },
+    {
+     "limit": "2026-12-22T09:30:10+09:00"
+    }
+   ],
+   "now": "2026-12-22T09:31:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T10:00:10+09:00"
+  },
+  {
+   "name": "a second answer during a rest is not another time",
+   "pace": {
+    "limit_rest_minutes": 30,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "limit": "2026-12-22T09:00:05+09:00"
+    },
+    {
+     "limit": "2026-12-22T09:30:05+09:00"
+    }
+   ],
+   "now": "2026-12-22T09:31:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T10:30:05+09:00"
+  },
+  {
+   "name": "a rest is not made shorter",
+   "pace": {
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T09:00:00+09:00"
+    },
+    {
+     "limit": "2026-12-22T09:00:05+09:00",
+     "wait": 10
+    },
+    {
+     "work": "2026-12-22T09:00:06+09:00"
+    }
+   ],
+   "now": "2026-12-22T09:01:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-22T10:00:00+09:00"
+  },
+  {
+   "name": "a rest into the next day, which has its calls again",
+   "pace": {
+    "calls_per_day": 2,
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "call": "2026-12-22T23:30:00+09:00"
+    },
+    {
+     "call": "2026-12-22T23:30:10+09:00"
+    },
+    {
+     "limit": "2026-12-22T23:30:11+09:00"
+    }
+   ],
+   "now": "2026-12-22T23:40:00+09:00",
+   "calls": 2,
+   "next_at": "2026-12-23T00:30:11+09:00"
+  },
+  {
+   "name": "a rest that ends outside the window",
+   "pace": {
+    "window": "* 1-6 * * *",
+    "timezone": "Asia/Tokyo"
+   },
+   "events": [
+    {
+     "limit": "2026-12-22T06:30:00+09:00"
+    }
+   ],
+   "now": "2026-12-22T06:40:00+09:00",
+   "calls": 0,
+   "next_at": "2026-12-23T01:00:00+09:00"
   }
  ]
 }

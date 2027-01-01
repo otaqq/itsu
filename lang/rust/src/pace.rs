@@ -28,7 +28,17 @@ pub struct Pace {
     /// given). The caller keeps when that was.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub limit_rest_minutes: Option<f64>,
-    /// The IANA time zone of `window`, e.g. `Europe/Berlin`. None: the system's.
+    /// The longest rest when limits come one after another ([`DEFAULT_LIMIT_REST_MAX_MINUTES`] when not given); see
+    /// [`Pace::limit_rest_after`].
+    ///
+    /// [`DEFAULT_LIMIT_REST_MAX_MINUTES`]: crate::DEFAULT_LIMIT_REST_MAX_MINUTES
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub limit_rest_max_minutes: Option<f64>,
+    /// At most so many calls from midnight to midnight. Only for [`Pace::next_at`]: the caller keeps what it has
+    /// [`Used`](crate::Used).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calls_per_day: Option<u32>,
+    /// The IANA time zone of `window` and of the day, e.g. `Europe/Berlin`. None: the system's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
 }
@@ -61,6 +71,15 @@ impl Pace {
         if self.limit_rest_minutes.is_some_and(|m| !(m.is_finite() && m > 0.0)) {
             return Err(Error::new("limit_rest_minutes is more than 0"));
         }
+        if self
+            .limit_rest_max_minutes
+            .is_some_and(|m| !(m.is_finite() && m * 60.0 >= self.limit_rest()))
+        {
+            return Err(Error::new("limit_rest_max_minutes is at least limit_rest_minutes"));
+        }
+        if self.calls_per_day == Some(0) {
+            return Err(Error::new("calls_per_day is 1 or more"));
+        }
         clock::zone(self.timezone.as_deref()).map(|_| ())
     }
 
@@ -75,7 +94,7 @@ impl Pace {
         self.limit_rest_minutes.unwrap_or(DEFAULT_LIMIT_REST_MINUTES) * 60.0
     }
 
-    /// Whether a call may start at t. Never for a pace `check` refuses.
+    /// Whether a call may start at t, as far as the time says. Never for a pace `check` refuses.
     pub fn open(&self, t: f64) -> bool {
         self.check().is_ok() && clock::zone(self.timezone.as_deref()).is_ok_and(|tz| self.open_in(&tz, t))
     }

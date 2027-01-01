@@ -1,7 +1,8 @@
 //! When to run. `itsu` (いつ, Japanese for "when") answers three questions and does nothing else:
 //!
 //! - is a schedule due now, and when is it next ([`When`]);
-//! - may a rate-limited caller go now, and when is the next time it may ([`Pace`]);
+//! - may a rate-limited caller go now, and when is the next time it may ([`Pace`]), also after the calls
+//!   and the limits it has had ([`Used`]);
 //! - does an error message say that a limit was reached ([`limited`]).
 //!
 //! It has no clock, no threads and no storage: the caller passes the time in, keeps when it last ran, and starts the
@@ -22,9 +23,11 @@
 mod clock;
 mod cron;
 mod pace;
+mod used;
 mod when;
 
 pub use pace::{DEFAULT_LIMIT_REST_MINUTES, Pace, limited};
+pub use used::{DEFAULT_LIMIT_REST_MAX_MINUTES, Used};
 pub use when::When;
 
 /// What is wrong with a schedule or a pace, in words for the person who wrote it.

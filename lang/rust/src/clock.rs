@@ -58,3 +58,9 @@ pub(crate) fn hours(t: f64, tz: &TimeZone) -> Vec<DateTime> {
     out.push(now);
     out
 }
+
+/// When the day after t's begins, which is not at 00:00 where the clock skips that.
+pub(crate) fn next_day(t: f64, tz: &TimeZone) -> Option<f64> {
+    let start = at(t, tz).tomorrow().and_then(|d| d.start_of_day());
+    start.ok().map(|d| d.timestamp().as_second() as f64)
+}
